@@ -916,7 +916,7 @@ abstract class CameraActivity: BaseActivity(), ICameraStateCallBack {
             .setAspectRatioShow(false)
             .setCaptureRawImage(false)
             .setRawPreviewData(false)
-            .setDefaultEffect(EffectBlackWhite(this))
+            // .setDefaultEffect(EffectBlackWhite(this))
             .create();
     }
 
