@@ -50,7 +50,7 @@ public class MainActivity extends CameraActivity {
 
     @Override
     public void onCameraState(
-            @NonNull MultiCameraClient.ICamera camera, // LA BONNE CLASSE !
+            @NonNull MultiCameraClient.ICamera camera,
             @NonNull ICameraStateCallBack.State state,
             @Nullable String msg) {
 
