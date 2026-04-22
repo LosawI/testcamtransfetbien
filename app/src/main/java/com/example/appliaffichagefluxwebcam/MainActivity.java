@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-// LES BONS IMPORTS !
 import com.jiangdg.ausbc.MultiCameraClient;
 import com.jiangdg.ausbc.base.CameraActivity;
 import com.jiangdg.ausbc.callback.ICameraStateCallBack;
@@ -57,13 +56,13 @@ public class MainActivity extends CameraActivity {
         String status;
         switch (state) {
             case OPENED:
-                status = "✅ Webcam connectée et en direct !";
+                status = "Webcam connectée";
                 break;
             case ERROR:
-                status = "❌ Erreur : " + (msg != null ? msg : "inconnue");
+                status = "Erreur : " + (msg != null ? msg : "inconnue");
                 break;
             case CLOSED:
-                status = "⚠️ Webcam débranchée.";
+                status = "Webcam débranchée.";
                 break;
             default:
                 status = "État : " + state.name();
