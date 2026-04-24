@@ -4,16 +4,17 @@ import org.apache.tools.ant.taskdefs.condition.Os
 
 android {
     namespace 'com.jiangdg.uvccamera'
-    compileSdkVersion 36
+    compileSdkVersion 34
+    ndkVersion "28.2.13676358"
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     defaultConfig {
         minSdkVersion 24
-        targetSdkVersion 36
+        targetSdkVersion 34
     }
 
     lintOptions {
@@ -49,8 +50,10 @@ String getNdkBuildPath() {
 }
 
 task ndkBuild(type: Exec, description: 'Compile JNI source via NDK') {
-    def ndkBuildPath = getNdkBuildPath()
-    commandLine ndkBuildPath, '-j8', '-C', file('src/main').absolutePath
+    doFirst {
+        def ndkDir = android.ndkDirectory.absolutePath
+        commandLine "$ndkDir/ndk-build", '-j8', '-C', file('src/main').absolutePath
+    }
 }
 
 task ndkClean(type: Exec, description: 'Clean JNI libraries') {
