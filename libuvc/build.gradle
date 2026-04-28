@@ -33,6 +33,7 @@ android {
         }
     }
 
+    // Ignorer les erreurs de traduction ou traductions manquantes
     lintOptions {
         checkReleaseBuilds false
         abortOnError false

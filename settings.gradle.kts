@@ -12,6 +12,7 @@ pluginManagement {
     }
 }
 plugins {
+    // Plugin pour avoir la "bonne" version de java adaptée au projet
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 dependencyResolutionManagement {
