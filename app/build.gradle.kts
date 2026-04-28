@@ -15,6 +15,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
+            // Limiter la compilation du code C/C++ aux architectures ARM
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
     }

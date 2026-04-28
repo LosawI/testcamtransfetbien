@@ -4,12 +4,11 @@
     android:id="@+id/cameraContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="@android:color/black">
 
     <com.jiangdg.ausbc.widget.AspectRatioSurfaceView
         android:id="@+id/cameraView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center" />
-
 </FrameLayout>
