@@ -12,15 +12,4 @@
         android:layout_height="match_parent"
         android:layout_gravity="center" />
 
-    <TextView
-        android:id="@+id/statusText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="32dp"
-        android:textColor="#00FF00"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:text="Waiting for camera..." />
-
 </FrameLayout>

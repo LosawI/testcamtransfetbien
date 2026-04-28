@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-// LES BONS IMPORTS !
 import com.jiangdg.ausbc.MultiCameraClient;
 import com.jiangdg.ausbc.base.CameraActivity;
 import com.jiangdg.ausbc.callback.ICameraStateCallBack;
@@ -30,9 +29,6 @@ public class MainActivity extends CameraActivity {
 
         cameraContainer = root.findViewById(R.id.cameraContainer);
         cameraView = root.findViewById(R.id.cameraView);
-        statusText = root.findViewById(R.id.statusText);
-
-        setStatus("Initialisation en cours...");
         return root;
     }
 
@@ -50,32 +46,8 @@ public class MainActivity extends CameraActivity {
 
     @Override
     public void onCameraState(
-            @NonNull MultiCameraClient.ICamera camera, // LA BONNE CLASSE !
+            @NonNull MultiCameraClient.ICamera camera,
             @NonNull ICameraStateCallBack.State state,
             @Nullable String msg) {
-
-        String status;
-        switch (state) {
-            case OPENED:
-                status = "✅ Webcam connectée et en direct !";
-                break;
-            case ERROR:
-                status = "❌ Erreur : " + (msg != null ? msg : "inconnue");
-                break;
-            case CLOSED:
-                status = "⚠️ Webcam débranchée.";
-                break;
-            default:
-                status = "État : " + state.name();
-                break;
-        }
-        setStatus(status);
-    }
-
-    private void setStatus(String msg) {
-        android.util.Log.d("WebcamApp", msg);
-        runOnUiThread(() -> {
-            if (statusText != null) statusText.setText(msg);
-        });
     }
 }
