@@ -75,15 +75,6 @@ public class MainActivity extends CameraActivity {
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
-        MultiCameraClient.ICamera cam = getCurrentCamera();
-        if (cam != null && cam.isCameraOpened()) {
-            cam.closeCamera();
-        }
-    }
-
-    @Override
     public void onRequestPermissionsResult(
             int requestCode,
             @NonNull String[] permissions,
