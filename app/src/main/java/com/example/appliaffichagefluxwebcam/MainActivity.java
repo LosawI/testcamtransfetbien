@@ -2,9 +2,7 @@ package com.example.appliaffichagefluxwebcam;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
-import android.hardware.usb.UsbDevice;
 import android.os.Build;
-import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,11 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import java.util.List;
-
-import com.jiangdg.ausbc.MultiCameraClient;
 import com.jiangdg.ausbc.base.CameraActivity;
-import com.jiangdg.ausbc.callback.ICameraStateCallBack;
 import com.jiangdg.ausbc.widget.AspectRatioSurfaceView;
 import com.jiangdg.ausbc.widget.IAspectRatio;
 
@@ -58,8 +52,7 @@ public class MainActivity extends CameraActivity {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
             return;
         }
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-                == PackageManager.PERMISSION_GRANTED) {
+        if (hasCameraPermission()) {
             return;
         }
         ActivityCompat.requestPermissions(
@@ -89,12 +82,7 @@ public class MainActivity extends CameraActivity {
         if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        // Si la permission est accordée, on peut maintenant accéder à la liste des périphériques USB
-        List<UsbDevice> devices = getDeviceList();
-        if (devices != null && !devices.isEmpty()) {
-            // Demande la permission pour le premier périphérique de la liste (qui est aussi le seul car c'est un téléphone donc la caméra)
-            requestPermission(devices.get(0));
-        }
+        recreate();
     }
 
     /**
@@ -114,20 +102,19 @@ public class MainActivity extends CameraActivity {
     @Nullable
     @Override
     protected ViewGroup getCameraViewContainer() {
-        return cameraContainer;
+        return hasCameraPermission() ? cameraContainer : null;
     }
 
-    /**
-     * Affiche l'état de la caméra, par exemple si elle est connectée ou pas
-     * Pas utilisée pour l'instant, peut etre l'implémenter pour debug si besoin
-     * @param camera
-     * @param state
-     * @param msg
-     */
     @Override
-    public void onCameraState(
-            @NonNull MultiCameraClient.ICamera camera,
-            @NonNull ICameraStateCallBack.State state,
-            @Nullable String msg) {
+    public void onCameraState(com.jiangdg.ausbc.MultiCameraClient.ICamera self, @NonNull State code, @Nullable String msg) {
+
+    }
+
+    private boolean hasCameraPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            return true;
+        }
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED;
     }
 }
