@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name" translatable="false">AppliAffichageFluxWebcam</string>
+    <string name="status_waiting">En attente de camera</string>
+    <string name="status_connecting">Connexion en cours...</string>
+    <string name="status_streaming">Flux actif</string>
+    <string name="status_disconnected">Camera deconnectee</string>
+    <string name="status_error">Erreur camera: %1$s</string>
 </resources>

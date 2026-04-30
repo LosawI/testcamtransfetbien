@@ -2,17 +2,21 @@ package com.example.appliaffichagefluxwebcam;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.hardware.usb.UsbDevice;
 import android.os.Build;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.jiangdg.ausbc.MultiCameraClient;
 import com.jiangdg.ausbc.base.CameraActivity;
 import com.jiangdg.ausbc.widget.AspectRatioSurfaceView;
 import com.jiangdg.ausbc.widget.IAspectRatio;
@@ -24,6 +28,7 @@ public class MainActivity extends CameraActivity {
     ///  ==== ATTRIBUTS ====
     private FrameLayout cameraContainer;
     private AspectRatioSurfaceView cameraView;
+    private TextView statusText;
 
     ///  ==== METHODES ====
 
@@ -39,7 +44,8 @@ public class MainActivity extends CameraActivity {
 
         cameraContainer = root.findViewById(R.id.cameraContainer);
         cameraView = root.findViewById(R.id.cameraView);
-        ensureCameraPermission();
+        statusText = root.findViewById(R.id.statusText);
+        showDisconnectedUi();
         return root;
     }
 
@@ -69,6 +75,15 @@ public class MainActivity extends CameraActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        MultiCameraClient.ICamera cam = getCurrentCamera();
+        if (cam != null && cam.isCameraOpened()) {
+            cam.closeCamera();
+        }
+    }
+
+    @Override
     public void onRequestPermissionsResult(
             int requestCode,
             @NonNull String[] permissions,
@@ -82,7 +97,7 @@ public class MainActivity extends CameraActivity {
         if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        recreate();
+        showDisconnectedUi();
     }
 
     /**
@@ -104,10 +119,57 @@ public class MainActivity extends CameraActivity {
     protected ViewGroup getCameraViewContainer() {
         return hasCameraPermission() ? cameraContainer : null;
     }
+@Override
+public void onCameraState(MultiCameraClient.ICamera self,
+                          @NonNull State code,
+                          @Nullable String msg) {
+    switch (code) {
+        case OPENED:
+            showStreamingUi();
+            break;
+        case CLOSED:
+            showDisconnectedUi();
+            break;
+        case ERROR:
+            showErrorUi(msg);
+            break;
+    }
+}
 
-    @Override
-    public void onCameraState(com.jiangdg.ausbc.MultiCameraClient.ICamera self, @NonNull State code, @Nullable String msg) {
+    private void showStreamingUi() {
+        if (statusText == null) {
+            return;
+        }
+        statusText.setVisibility(View.VISIBLE);
+        statusText.setText(R.string.status_streaming);
+    }
 
+    private void showConnectingUi() {
+        if (statusText == null) {
+            return;
+        }
+        statusText.setVisibility(View.VISIBLE);
+        statusText.setText(R.string.status_connecting);
+    }
+
+    private void showDisconnectedUi() {
+        if (statusText == null) {
+            return;
+        }
+        statusText.setVisibility(View.VISIBLE);
+        statusText.setText(R.string.status_disconnected);
+    }
+
+    private void showErrorUi(@Nullable String msg) {
+        if (statusText == null) {
+            return;
+        }
+        statusText.setVisibility(View.VISIBLE);
+        if (TextUtils.isEmpty(msg)) {
+            statusText.setText(R.string.status_disconnected);
+            return;
+        }
+        statusText.setText(getString(R.string.status_error, msg));
     }
 
     private boolean hasCameraPermission() {
