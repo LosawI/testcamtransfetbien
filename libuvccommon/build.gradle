@@ -13,7 +13,7 @@ android {
 
     defaultConfig {
         minSdk 24
-        targetSdk 34
+        targetSdk 24
         versionCode 222
         versionName '4.1.1'
     }
