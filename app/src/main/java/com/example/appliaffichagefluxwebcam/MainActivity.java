@@ -2,7 +2,6 @@ package com.example.appliaffichagefluxwebcam;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
-import android.hardware.usb.UsbDevice;
 import android.os.Build;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -18,6 +17,8 @@ import androidx.core.content.ContextCompat;
 
 import com.jiangdg.ausbc.MultiCameraClient;
 import com.jiangdg.ausbc.base.CameraActivity;
+import com.jiangdg.ausbc.camera.bean.CameraRequest;
+import com.jiangdg.ausbc.render.env.RotateType;
 import com.jiangdg.ausbc.widget.AspectRatioSurfaceView;
 import com.jiangdg.ausbc.widget.IAspectRatio;
 
@@ -84,6 +85,19 @@ public class MainActivity extends CameraActivity {
     }
 
     @Override
+    protected void onDestroy() {
+        // On demande d'abord à la librairie de fermer la caméra
+        MultiCameraClient.ICamera cam = getCurrentCamera();
+        if (cam != null && cam.isCameraOpened()) {
+            cam.closeCamera();
+        }
+        super.onDestroy();
+        // On kill tout ce qui est en cours de processus pour éviter les zombies
+        android.os.Process.killProcess(android.os.Process.myPid());
+        System.exit(0);
+    }
+
+    @Override
     public void onRequestPermissionsResult(
             int requestCode,
             @NonNull String[] permissions,
@@ -118,6 +132,21 @@ public class MainActivity extends CameraActivity {
     @Override
     protected ViewGroup getCameraViewContainer() {
         return hasCameraPermission() ? cameraContainer : null;
+    }
+
+    @NonNull
+    @Override
+    protected CameraRequest getCameraRequest() {
+        return new CameraRequest.Builder()
+                .setPreviewWidth(1280)
+                .setPreviewHeight(720)
+                .setRenderMode(CameraRequest.RenderMode.NORMAL)
+                .setDefaultRotateType(RotateType.ANGLE_0)
+                .setAudioSource(CameraRequest.AudioSource.SOURCE_AUTO)
+                .setAspectRatioShow(true)
+                .setCaptureRawImage(false)
+                .setRawPreviewData(false)
+                .create();
     }
 @Override
 public void onCameraState(MultiCameraClient.ICamera self,
