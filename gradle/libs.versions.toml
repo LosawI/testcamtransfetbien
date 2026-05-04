@@ -8,7 +8,7 @@ appcompat = "1.6.1"
 material = "1.10.0"
 activity = "1.7.2"
 constraintlayout = "2.1.4"
-xlog = "1.11.0"
+xlog = "1.11.1"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }

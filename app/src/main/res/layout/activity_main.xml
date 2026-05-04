@@ -4,7 +4,7 @@
     android:id="@+id/cameraContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="@android:color/black">
 
     <com.jiangdg.ausbc.widget.AspectRatioSurfaceView
         android:id="@+id/cameraView"
@@ -16,11 +16,11 @@
         android:id="@+id/statusText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="32dp"
-        android:textColor="#00FF00"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:text="Waiting for camera..." />
-
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:background="#66000000"
+        android:padding="8dp"
+        android:text="@string/status_waiting"
+        android:textColor="@android:color/white"
+        android:textSize="16sp" />
 </FrameLayout>
