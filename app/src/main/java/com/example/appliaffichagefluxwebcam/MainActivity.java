@@ -202,9 +202,6 @@ public void onCameraState(MultiCameraClient.ICamera self,
     }
 
     private boolean hasCameraPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            return true;
-        }
         return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED;
     }
