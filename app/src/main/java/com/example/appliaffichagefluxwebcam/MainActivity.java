@@ -111,7 +111,6 @@ public class MainActivity extends CameraActivity {
         if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
             return;
         }
-        showDisconnectedUi();
     }
 
     /**
