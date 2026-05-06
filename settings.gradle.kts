@@ -26,6 +26,5 @@ dependencyResolutionManagement {
 rootProject.name = "AppliAffichageFluxWebcam"
 include(":app")
 include(":libausbc")
-include(":libnative")
 include(":libuvc")
 include(":libuvccommon")
