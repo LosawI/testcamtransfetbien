@@ -5,11 +5,11 @@
 #include "UVCStatusCallback.h"
 #include "libuvc_internal.h"
 
-#define	LOCAL_DEBUG 0
+#define  LOCAL_DEBUG 0
 
 UVCStatusCallback::UVCStatusCallback(uvc_device_handle_t *devh)
-:	mDeviceHandle(devh),
-	mStatusCallbackObj(NULL) {
+		:   mDeviceHandle(devh),
+			mStatusCallbackObj(NULL) {
 
 	ENTER();
 	pthread_mutex_init(&status_mutex, NULL);
@@ -26,7 +26,7 @@ UVCStatusCallback::~UVCStatusCallback() {
 }
 
 int UVCStatusCallback::setCallback(JNIEnv *env, jobject status_callback_obj) {
-	
+
 	ENTER();
 	pthread_mutex_lock(&status_mutex);
 	{
@@ -41,7 +41,7 @@ int UVCStatusCallback::setCallback(JNIEnv *env, jobject status_callback_obj) {
 				jclass clazz = env->GetObjectClass(status_callback_obj);
 				if (LIKELY(clazz)) {
 					istatuscallback_fields.onStatus = env->GetMethodID(clazz,
-						"onStatus",	"(IIIILjava/nio/ByteBuffer;)V");
+																	   "onStatus",    "(IIIILjava/nio/ByteBuffer;)V");
 				} else {
 					LOGW("failed to get object class");
 				}
@@ -72,16 +72,42 @@ void UVCStatusCallback::notifyStatusCallback(JNIEnv* env, uvc_status_class statu
 	pthread_mutex_unlock(&status_mutex);
 }
 
+// ====================================================================
+// PATCH ANTI-CRASH (SIGABRT)
+// Modification gestion VM Java pour l'application
+// ====================================================================
 void UVCStatusCallback::uvc_status_callback(uvc_status_class status_class, int event, int selector, uvc_status_attribute status_attribute, void *data, size_t data_len, void *user_ptr) {
 
 	UVCStatusCallback *statusCallback = reinterpret_cast<UVCStatusCallback *>(user_ptr);
+	if (!statusCallback) return;
 
 	JavaVM *vm = getVM();
-	JNIEnv *env;
-	// attach to JavaVM
-	vm->AttachCurrentThread(&env, NULL);
+	if (!vm) return;
 
+	JNIEnv *env = NULL;
+	bool needsDetach = false; // Le flag qui va vérifier si on peut détacher
+
+	// 1. On vérifie poliment si on est déjà attaché au thread Java
+	int getEnvStat = vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6);
+
+	if (getEnvStat == JNI_EDETACHED) {
+		// Le thread n'est pas attaché (c'est un thread C++ pur de l'USB)
+		// On doit l'attacher à la VM
+		if (vm->AttachCurrentThread(&env, NULL) != 0) {
+			LOGE("Failed to attach current thread");
+			return;
+		}
+		needsDetach = true; // On a attaché nous-mêmes, on devra détacher
+	} else if (getEnvStat == JNI_EVERSION) {
+		LOGE("GetEnv: version not supported");
+		return;
+	}
+
+	// On envoie les données
 	statusCallback->notifyStatusCallback(env, status_class, event, selector, status_attribute, data, data_len);
-	
-	vm->DetachCurrentThread();
+
+	// on ne détache QUE si on avait attaché (donc le flag est à true)
+	if (needsDetach) {
+		vm->DetachCurrentThread();
+	}
 }
