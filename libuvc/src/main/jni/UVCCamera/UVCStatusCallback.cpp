@@ -1,4 +1,4 @@
-#include <stdlib.h>
+#include <cstdlib>
 #include <linux/time.h>
 #include <unistd.h>
 #include "utilbase.h"
@@ -9,10 +9,10 @@
 
 UVCStatusCallback::UVCStatusCallback(uvc_device_handle_t *devh)
 		:   mDeviceHandle(devh),
-			mStatusCallbackObj(NULL) {
+			mStatusCallbackObj(nullptr) {
 
 	ENTER();
-	pthread_mutex_init(&status_mutex, NULL);
+	pthread_mutex_init(&status_mutex, nullptr);
 
 	uvc_set_status_callback(mDeviceHandle, uvc_status_callback, (void *)this);
 	EXIT();
@@ -31,7 +31,7 @@ int UVCStatusCallback::setCallback(JNIEnv *env, jobject status_callback_obj) {
 	pthread_mutex_lock(&status_mutex);
 	{
 		if (!env->IsSameObject(mStatusCallbackObj, status_callback_obj)) {
-			istatuscallback_fields.onStatus = NULL;
+			istatuscallback_fields.onStatus = nullptr;
 			if (mStatusCallbackObj) {
 				env->DeleteGlobalRef(mStatusCallbackObj);
 			}
@@ -49,7 +49,7 @@ int UVCStatusCallback::setCallback(JNIEnv *env, jobject status_callback_obj) {
 				if (!istatuscallback_fields.onStatus) {
 					LOGE("Can't find IStatusCallback#onStatus");
 					env->DeleteGlobalRef(status_callback_obj);
-					mStatusCallbackObj = status_callback_obj = NULL;
+					mStatusCallbackObj = status_callback_obj = nullptr;
 				}
 			}
 		}
@@ -84,7 +84,7 @@ void UVCStatusCallback::uvc_status_callback(uvc_status_class status_class, int e
 	JavaVM *vm = getVM();
 	if (!vm) return;
 
-	JNIEnv *env = NULL;
+	JNIEnv *env = nullptr;
 	bool needsDetach = false; // Le flag qui va vérifier si on peut détacher
 
 	// 1. On vérifie poliment si on est déjà attaché au thread Java
@@ -93,7 +93,7 @@ void UVCStatusCallback::uvc_status_callback(uvc_status_class status_class, int e
 	if (getEnvStat == JNI_EDETACHED) {
 		// Le thread n'est pas attaché (c'est un thread C++ pur de l'USB)
 		// On doit l'attacher à la VM
-		if (vm->AttachCurrentThread(&env, NULL) != 0) {
+		if (vm->AttachCurrentThread(&env, nullptr) != 0) {
 			LOGE("Failed to attach current thread");
 			return;
 		}
