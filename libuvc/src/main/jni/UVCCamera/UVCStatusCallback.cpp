@@ -106,7 +106,7 @@ void UVCStatusCallback::uvc_status_callback(uvc_status_class status_class, int e
 	// On envoie les données
 	statusCallback->notifyStatusCallback(env, status_class, event, selector, status_attribute, data, data_len);
 
-	// on ne détache QUE si on avait attaché (donc le flag est à true)
+	// on ne détache QUE si on avait attaché (donc le flag needsDetach est à true)
 	if (needsDetach) {
 		vm->DetachCurrentThread();
 	}
