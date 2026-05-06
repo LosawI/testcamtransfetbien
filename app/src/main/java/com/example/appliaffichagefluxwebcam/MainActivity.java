@@ -2,13 +2,10 @@ package com.example.appliaffichagefluxwebcam;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
-import android.os.Build;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,7 +26,6 @@ public class MainActivity extends CameraActivity {
     ///  ==== ATTRIBUTS ====
     private FrameLayout cameraContainer;
     private AspectRatioSurfaceView cameraView;
-    private TextView statusText;
 
     ///  ==== METHODES ====
 
@@ -45,8 +41,6 @@ public class MainActivity extends CameraActivity {
 
         cameraContainer = root.findViewById(R.id.cameraContainer);
         cameraView = root.findViewById(R.id.cameraView);
-        statusText = root.findViewById(R.id.statusText);
-        showDisconnectedUi();
         return root;
     }
 
@@ -56,9 +50,6 @@ public class MainActivity extends CameraActivity {
      * On utilise cette méthode directement après la création de la vue
      */
     private void ensureCameraPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            return;
-        }
         if (hasCameraPermission()) {
             return;
         }
@@ -92,9 +83,6 @@ public class MainActivity extends CameraActivity {
             cam.closeCamera();
         }
         super.onDestroy();
-        // On kill tout ce qui est en cours de processus pour éviter les zombies
-        android.os.Process.killProcess(android.os.Process.myPid());
-        System.exit(0);
     }
 
     @Override
@@ -148,57 +136,10 @@ public class MainActivity extends CameraActivity {
                 .create();
     }
 @Override
-public void onCameraState(MultiCameraClient.ICamera self,
+public void onCameraState(@NonNull MultiCameraClient.ICamera self,
                           @NonNull State code,
                           @Nullable String msg) {
-    switch (code) {
-        case OPENED:
-            showStreamingUi();
-            break;
-        case CLOSED:
-            showDisconnectedUi();
-            break;
-        case ERROR:
-            showErrorUi(msg);
-            break;
-    }
 }
-
-    private void showStreamingUi() {
-        if (statusText == null) {
-            return;
-        }
-        statusText.setVisibility(View.VISIBLE);
-        statusText.setText(R.string.status_streaming);
-    }
-
-    private void showConnectingUi() {
-        if (statusText == null) {
-            return;
-        }
-        statusText.setVisibility(View.VISIBLE);
-        statusText.setText(R.string.status_connecting);
-    }
-
-    private void showDisconnectedUi() {
-        if (statusText == null) {
-            return;
-        }
-        statusText.setVisibility(View.VISIBLE);
-        statusText.setText(R.string.status_disconnected);
-    }
-
-    private void showErrorUi(@Nullable String msg) {
-        if (statusText == null) {
-            return;
-        }
-        statusText.setVisibility(View.VISIBLE);
-        if (TextUtils.isEmpty(msg)) {
-            statusText.setText(R.string.status_disconnected);
-            return;
-        }
-        statusText.setText(getString(R.string.status_error, msg));
-    }
 
     private boolean hasCameraPermission() {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
