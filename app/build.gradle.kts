@@ -16,6 +16,8 @@ android {
 
         ndk {
             // Limiter la compilation du code C/C++ aux architectures ARM
+            // Pas besoin de compiler l'appli en x86_64 pour chromeOS et l'émulateur android studio
+            //noinspection ChromeOsAbiSupport
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
     }
