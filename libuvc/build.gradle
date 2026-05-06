@@ -26,11 +26,6 @@ android {
             }
         }
 
-        packagingOptions {
-            jniLibs {
-                pickFirsts += ['**/*.so']
-            }
-        }
     }
 
     // Ignorer les erreurs de traduction ou traductions manquantes
