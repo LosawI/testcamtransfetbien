@@ -7,8 +7,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.jiangdg.ausbc.MultiCameraClient;
@@ -24,18 +25,19 @@ import org.jetbrains.annotations.Nullable;
 public class MainFragment extends CameraFragment {
 
     /// =================
-    /// CONSTANTES
-    /// =================
-
-    private static final int REQUEST_CAMERA_PERMISSION = 6767;
-
-    /// =================
     /// ATTRIBUTS
     /// =================
     private AspectRatioSurfaceView cameraView;
     private FrameLayout cameraContainer;
 
 
+    /// =================
+    /// METHODE DEMANDE PERMISSION
+    /// =================
+    private final ActivityResultLauncher<String> requestPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                // Corps vide car on demande la permission mais on a pas besoin de gérer le résultat
+            });
 
     /// ==============
     /// CYCLE DE VIE
@@ -50,10 +52,7 @@ public class MainFragment extends CameraFragment {
     public void onResume() {
         super.onResume();
         if(!hasCameraPermission()){
-            requestPermissions(
-                    new String[]{Manifest.permission.CAMERA},
-                    REQUEST_CAMERA_PERMISSION
-            );
+            requestPermissionLauncher.launch(Manifest.permission.CAMERA);
         }
     }
 
@@ -108,6 +107,4 @@ public class MainFragment extends CameraFragment {
     public void onCameraState(@NotNull MultiCameraClient.ICamera self, @NotNull State code, @Nullable String msg) {
         // Sert à afficher le statut de la caméra à l'écran, pas utile
     }
-
-
 }
