@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.application)
+    alias(libs.plugins.android.library)
 }
 
 android {
@@ -7,11 +7,8 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.appliaffichagefluxwebcam"
+        namespace = "com.example.appliaffichagefluxwebcam"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
@@ -20,6 +17,10 @@ android {
             //noinspection ChromeOsAbiSupport
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
+    }
+
+    lint {
+        targetSdk = 34
     }
 
     buildTypes {
