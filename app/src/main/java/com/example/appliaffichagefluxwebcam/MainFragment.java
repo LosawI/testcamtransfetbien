@@ -7,6 +7,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
@@ -28,8 +30,34 @@ public class MainFragment extends CameraFragment {
     private AspectRatioSurfaceView cameraView;
     private FrameLayout cameraContainer;
 
+
+    /// =================
+    /// METHODE DEMANDE PERMISSION
+    /// =================
+    private final ActivityResultLauncher<String> requestPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                // Corps vide car on demande la permission mais on a pas besoin de gérer le résultat
+            });
+
+    /// ==============
+    /// CYCLE DE VIE
+    /// ==============
+    @Override
+    public void onPause(){
+        super.onPause();
+        closeCamera();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if(!hasCameraPermission()){
+            requestPermissionLauncher.launch(Manifest.permission.CAMERA);
+        }
+    }
+
     /// ================
-    /// MÉTHODES
+    /// MÉTHODES GETTERS
     /// ================
     @Override
     protected @Nullable IAspectRatio getCameraView() {
@@ -38,27 +66,20 @@ public class MainFragment extends CameraFragment {
 
     @Override
     protected @Nullable ViewGroup getCameraViewContainer() {
-        return hasCameraPermission() ? cameraContainer : null;
-    }
-
-    private boolean hasCameraPermission() {
-        return ContextCompat.checkSelfPermission(this.getContext(), Manifest.permission.CAMERA)
-                == PackageManager.PERMISSION_GRANTED;
+        return cameraContainer;
     }
 
     @Override
     protected @Nullable View getRootView(@NotNull LayoutInflater inflater, @Nullable ViewGroup container) {
-        View root = inflater.inflate(R.layout.fragment_main, null);
+        View root = inflater.inflate(R.layout.fragment_main, container, false);
         cameraView = root.findViewById(R.id.cameraView);
         cameraContainer = root.findViewById(R.id.cameraContainer);
         return root;
     }
 
-    @Override
-    public void onCameraState(@NotNull MultiCameraClient.ICamera self, @NotNull State code, @Nullable String msg) {
-
-    }
-
+    /// ==============
+    /// REQUETE CAMERA
+    /// ==============
     @NonNull
     @Override
     protected CameraRequest getCameraRequest() {
@@ -72,5 +93,18 @@ public class MainFragment extends CameraFragment {
                 .setCaptureRawImage(false)
                 .setRawPreviewData(false)
                 .create();
+    }
+
+    /// ============
+    /// UTILITAIRES
+    /// ============
+    private boolean hasCameraPermission() {
+        return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onCameraState(@NotNull MultiCameraClient.ICamera self, @NotNull State code, @Nullable String msg) {
+        // Sert à afficher le statut de la caméra à l'écran, pas utile
     }
 }
