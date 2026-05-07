@@ -28,7 +28,6 @@ public class MainActivity extends CameraActivity {
     private AspectRatioSurfaceView cameraView;
 
     ///  ==== METHODES ====
-
     /**
      * Charge le fichier xml correspondant à cette fenetre d'activité
      * @param inflater
@@ -69,36 +68,7 @@ public class MainActivity extends CameraActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        MultiCameraClient.ICamera cam = getCurrentCamera();
-        if (cam != null && cam.isCameraOpened()) {
-            cam.closeCamera();
-        }
-    }
-
-    @Override
-    protected void onDestroy() {
-        // On demande d'abord à la librairie de fermer la caméra
-        MultiCameraClient.ICamera cam = getCurrentCamera();
-        if (cam != null && cam.isCameraOpened()) {
-            cam.closeCamera();
-        }
-        super.onDestroy();
-    }
-
-    @Override
-    public void onRequestPermissionsResult(
-            int requestCode,
-            @NonNull String[] permissions,
-            @NonNull int[] grantResults
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        // Vérifie que la permission demandée est bien celle de la caméra
-        if (requestCode != REQUEST_CAMERA_PERMISSION) {
-            return;
-        }
-        if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
+        closeCamera();
     }
 
     /**
@@ -118,7 +88,7 @@ public class MainActivity extends CameraActivity {
     @Nullable
     @Override
     protected ViewGroup getCameraViewContainer() {
-        return hasCameraPermission() ? cameraContainer : null;
+        return cameraContainer;
     }
 
     @NonNull
@@ -135,11 +105,11 @@ public class MainActivity extends CameraActivity {
                 .setRawPreviewData(false)
                 .create();
     }
-@Override
-public void onCameraState(@NonNull MultiCameraClient.ICamera self,
-                          @NonNull State code,
-                          @Nullable String msg) {
-}
+    @Override
+    public void onCameraState(@NonNull MultiCameraClient.ICamera self,
+                              @NonNull State code,
+                              @Nullable String msg) {
+    }
 
     private boolean hasCameraPermission() {
         return ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
