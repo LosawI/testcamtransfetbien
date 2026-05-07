@@ -22,6 +22,14 @@ import com.jiangdg.ausbc.widget.IAspectRatio;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+
+/**
+ * Fragment qui gère l'affichage du flux de la caméra branchée à l'appareil
+ * <p>
+ *     Encapsule le fonctionnement de la retransmission caméra et de la gestion des autorisations nécessaires
+ * </p>
+ */
+
 public class MainFragment extends CameraFragment {
 
     /// =================
@@ -98,6 +106,10 @@ public class MainFragment extends CameraFragment {
     /// ============
     /// UTILITAIRES
     /// ============
+    /**
+     *
+     * @return un booléen, true si l'accès caméra est autorisée, false sinon
+     */
     private boolean hasCameraPermission() {
         return ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED;
