@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -10,7 +11,8 @@
     <application
         android:allowBackup="true"
         android:label="WebcamApp"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:theme="@style/Theme.AppCompat.Light.NoActionBar"
+        tools:ignore="MissingApplicationIcon">
 
         <activity
             android:name=".MainActivity"
@@ -31,13 +33,11 @@
             </intent-filter>
 
             <!-- ========================================== -->
-            <!-- 🌟Toujours accepter ma webcam  -->
+            <!-- 🌟Toujours accepter ma webcam (et les webcams en général)  -->
             <!-- ========================================== -->
             <meta-data
                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/device_filter" />
-
         </activity>
     </application>
-
 </manifest>
