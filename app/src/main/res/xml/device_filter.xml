@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Identification exacte de la webcam logitech qui sert pour les tests -->
     <usb-device vendor-id="1133" product-id="2093" />
+    <!-- Identification plus globale des webcams (classe 239) -->
     <usb-device class="239" subclass="2" />
 </resources>
