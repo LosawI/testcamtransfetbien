@@ -1,15 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Grand wrapper, pour éviter que le premier controleur de l'écran soit le cameraContainer aussi -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/cameraContainer"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/black"
-    android:keepScreenOn="true">
+    android:layout_height="match_parent">
 
-    <com.jiangdg.ausbc.widget.AspectRatioSurfaceView
-        android:id="@+id/cameraView"
+    <!-- Zone de la caméra -->
+    <FrameLayout
+        android:id="@+id/cameraContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_gravity="center" />
+        android:background="@android:color/black"
+        android:keepScreenOn="true">
+
+        <com.jiangdg.ausbc.widget.AspectRatioSurfaceView
+            android:id="@+id/cameraView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center" />
+    </FrameLayout>
+
+    <!-- Image fauteuil -->
+    <ImageView
+        android:id="@+id/imageFauteuil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="invisible"
+        android:elevation="5dp"
+        android:src="@drawable/fauteuil" />
+
 </FrameLayout>

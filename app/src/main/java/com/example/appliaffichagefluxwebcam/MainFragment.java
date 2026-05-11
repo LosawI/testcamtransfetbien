@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -37,6 +38,7 @@ public class MainFragment extends CameraFragment {
     /// =================
     private AspectRatioSurfaceView cameraView;
     private FrameLayout cameraContainer;
+    private ImageView imgFauteuil;
 
 
     /// =================
@@ -82,6 +84,7 @@ public class MainFragment extends CameraFragment {
         View root = inflater.inflate(R.layout.fragment_main, container, false);
         cameraView = root.findViewById(R.id.cameraView);
         cameraContainer = root.findViewById(R.id.cameraContainer);
+        imgFauteuil = root.findViewById(R.id.imageFauteuil);
         return root;
     }
 
@@ -117,6 +120,31 @@ public class MainFragment extends CameraFragment {
 
     @Override
     public void onCameraState(@NotNull MultiCameraClient.ICamera self, @NotNull State code, @Nullable String msg) {
-        // Sert à afficher le statut de la caméra à l'écran, pas utile
+        // Si la caméra renvoie qu'elle est prete, ca veut dire que la view correspondante est prete.
+        // On peut donc dessiner l'image dessus.
+        if (code == State.OPENED) {
+
+            // Demande à l'application d'afficher l'image
+            requireActivity().runOnUiThread(new Runnable() {
+                public void run() {
+                    if (imgFauteuil != null) {
+                        imgFauteuil.setVisibility(View.VISIBLE);
+                        imgFauteuil.bringToFront();
+                    }
+                }
+            });
+        }
+
+        if(code == State.CLOSED){
+
+            requireActivity().runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (imgFauteuil != null) {
+                        imgFauteuil.setVisibility(View.INVISIBLE);
+                    }
+                }
+            });
+        }
     }
 }
