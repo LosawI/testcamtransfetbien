@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">AppliAffichageFluxWebcam</string>
+    <string name="dessin_fauteuil_indicateur_de_direction">Dessin fauteuil indicateur de direction</string>
+    <string name="image_fauteuil">Image fauteuil</string>
 </resources>
