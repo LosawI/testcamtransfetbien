@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         namespace = "com.example.appliaffichagefluxwebcam"
-        minSdk = 24
+        minSdk = 21
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
