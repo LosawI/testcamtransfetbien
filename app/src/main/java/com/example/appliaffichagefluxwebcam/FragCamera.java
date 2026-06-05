@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
  * </p>
  */
 
-public class MainFragment extends CameraFragment {
+public class FragCamera extends CameraFragment {
 
     /// =================
     /// ATTRIBUTS
