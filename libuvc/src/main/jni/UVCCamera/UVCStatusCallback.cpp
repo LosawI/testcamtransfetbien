@@ -73,7 +73,7 @@ void UVCStatusCallback::notifyStatusCallback(JNIEnv* env, uvc_status_class statu
 }
 
 // ====================================================================
-// PATCH ANTI-CRASH (SIGABRT)
+// PATCH ANTI-CRASH
 // Modification gestion VM Java pour l'application
 // ====================================================================
 void UVCStatusCallback::uvc_status_callback(uvc_status_class status_class, int event, int selector, uvc_status_attribute status_attribute, void *data, size_t data_len, void *user_ptr) {
