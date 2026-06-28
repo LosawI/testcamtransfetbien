@@ -24,10 +24,20 @@ import org.jetbrains.annotations.Nullable;
 
 
 /**
- * Fragment qui gère l'affichage du flux de la caméra branchée à l'appareil
+ * Fragment responsable de l'affichage du flux vidéo d'une caméra externe connectée à l'appareil.
  * <p>
- *     Encapsule le fonctionnement de la retransmission caméra et de la gestion des autorisations nécessaires
+ * Il encapsule la logique de diffusion de la caméra et gère les autorisations
+ * d'exécution nécessaires pour y accéder. Cette classe hérite de {@link CameraFragment}.
  * </p>
+ * * <b>Exemple d'utilisation :</b>
+ * <pre>
+ * {@code
+ * FragCamera cameraFragment = new FragCamera();
+ * getSupportFragmentManager().beginTransaction()
+ * .replace(R.id.fragment_container, cameraFragment)
+ * .commit();
+ * }
+ * </pre>
  */
 
 public class FragCamera extends CameraFragment {
@@ -88,6 +98,14 @@ public class FragCamera extends CameraFragment {
     /// ==============
     /// REQUETE CAMERA
     /// ==============
+    /**
+     * Construit et retourne la requête de configuration pour la caméra connectée.
+     * <p>
+     * Cela définit la résolution, le mode de rendu (ici OpenGL), la rotation, la source audio
+     * et l'affichage du ratio d'aspect.
+     * </p>
+     * * @return Une instance de {@link CameraRequest} configurée définissant le flux.
+     */
     @NonNull
     @Override
     protected CameraRequest getCameraRequest() {
